@@ -1,0 +1,33 @@
+/* Main Content */
+.main-content {
+  margin-left: 280px;
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar.closed + .main-content {
+  margin-left: 80px;
+}
+
+.page-content {
+  padding: 30px;
+  min-height: calc(100vh - 80px);
+  background: #f8fafc;
+}
+
+.page-content h1 {
+  color: #1e293b;
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.page-content p {
+  color: #475569;
+  line-height: 1.7;
+  font-size: 1.05rem;
+  max-width: 800px;
+}

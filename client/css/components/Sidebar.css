@@ -1,0 +1,275 @@
+/* Sidebar Styles */
+.sidebar {
+  width: 280px;
+  background: #ffffff;
+  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: fixed;
+  z-index: 1000;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar.closed {
+  width: 80px;
+}
+
+.sidebar-header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f1f5f9;
+  height: 80px;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #7c3aed;
+  white-space: nowrap;
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.close-sidebar {
+  background: none;
+  border: none;
+  color: #64748b;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.close-sidebar:hover {
+  color: #7c3aed;
+  transform: rotate(90deg);
+}
+
+/* Sidebar Navigation */
+.sidebar-nav {
+  flex: 1;
+  padding: 10px 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.nav-section {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.section-header {
+  color: #64748b;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  padding: 8px 15px 3px;
+  margin-top: 5px;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  padding: 8px 15px;
+  color: #475569;
+  text-decoration: none;
+  transition: all 0.2s;
+  position: relative;
+  margin: 0 8px;
+  border-radius: 6px;
+  gap: 10px;
+  font-size: 0.85rem;
+}
+
+.sidebar-nav a i {
+  font-size: 0.9rem;
+  width: 18px;
+  text-align: center;
+  color: #64748b;
+}
+
+/* Active and Hover States */
+.sidebar-nav a.active {
+  background: linear-gradient(135deg, #ede9fe, #f3f0ff);
+  color: #7c3aed;
+  font-weight: 500;
+}
+
+.sidebar-nav a:hover:not(.active) {
+  background: #f8fafc;
+  color: #7c3aed;
+}
+
+.create-group {
+  font-size: 0.85rem !important;
+}
+
+/* Collapsed State */
+.sidebar.closed .sidebar-nav a {
+  padding: 8px 0;
+  margin: 0 10px;
+  justify-content: center;
+}
+
+.sidebar.closed .sidebar-nav a i {
+  font-size: 0.9rem;
+  margin-right: 0;
+}
+
+.sidebar.closed .sidebar-nav a span,
+.sidebar.closed .section-header {
+  display: none;
+}
+
+.sidebar.closed .nav-section {
+  gap: 5px;
+}
+
+.sidebar.closed .create-group i {
+  margin-right: 0;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+  padding: 20px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ede9fe;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #1e293b;
+}
+
+.user-email {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.logout-btn {
+  background: none;
+  border: none;
+  color: #64748b;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.logout-btn:hover {
+  color: #7c3aed;
+}
+
+.sidebar.closed .user-info,
+.sidebar.closed .logout-btn {
+  display: none;
+}
+
+/* Compact Footer */
+.sidebar-footer {
+  padding: 12px 10px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.user-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.user-option {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  color: #475569;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.2s;
+  font-size: 0.85rem;
+}
+
+.user-option i {
+  margin-right: 10px;
+  font-size: 0.9rem;
+  width: 18px;
+  text-align: center;
+  color: #64748b;
+}
+
+.user-option:hover {
+  background: #f8fafc;
+  color: #7c3aed;
+}
+
+.user-option:hover i {
+  color: #7c3aed;
+}
+
+.logout-option {
+  color: #ef4444;
+}
+
+.logout-option i {
+  color: #ef4444;
+}
+
+.logout-option:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.logout-option:hover i {
+  color: #dc2626;
+}
+
+.sidebar.closed .user-option span {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  transition: opacity 0.2s ease;
+}
+
+.sidebar.closed .user-options {
+  align-items: center;
+  gap: 4px;
+}
+
+.sidebar.closed .user-option {
+  padding: 8px;
+  justify-content: center;
+  margin: 0 auto;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.sidebar.closed .user-option i {
+  margin-right: 0;
+  font-size: 0.85rem;
+}
