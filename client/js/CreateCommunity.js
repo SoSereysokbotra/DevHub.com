@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const imagePreview = document.getElementById("image-preview");
   const uploadBtn = document.querySelector(".upload-btn");
   const cancelBtn = document.querySelector(".cancel-btn");
+  const typeInputs = document.querySelectorAll('input[name="community-type"]'); // Updated for radios
 
   // Popular tags suggestions
   const popularTags = [
@@ -51,13 +52,25 @@ document.addEventListener("DOMContentLoaded", function () {
       const reader = new FileReader();
 
       reader.onload = function (event) {
-        // Clear previous content
         imagePreview.innerHTML = "";
-
-        // Create and append image
         const img = document.createElement("img");
         img.src = event.target.result;
+        img.classList.add("preview-image");
         imagePreview.appendChild(img);
+
+        const removeBtn = document.createElement("button");
+        removeBtn.textContent = "Remove";
+        removeBtn.classList.add("remove-image-btn");
+        removeBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          imageInput.value = "";
+          imagePreview.innerHTML = `
+            <i class="fas fa-image"></i>
+            <p>Upload an image (Recommended: 500x500px)</p>
+          `;
+        });
+        imagePreview.appendChild(removeBtn);
       };
 
       reader.readAsDataURL(file);
@@ -96,10 +109,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (filteredTags.length > 0) {
       tagsSuggestions.innerHTML = "";
-
       filteredTags.forEach((tag) => {
         const suggestion = document.createElement("div");
-        suggestion.className = "tag-suggestion";
+        suggestion.classList.add("tag-suggestion");
         suggestion.textContent = tag;
         suggestion.addEventListener("click", () => {
           addTag(tag);
@@ -108,103 +120,145 @@ document.addEventListener("DOMContentLoaded", function () {
         });
         tagsSuggestions.appendChild(suggestion);
       });
-
-      tagsSuggestions.classList.add("active");
+      tagsSuggestions.style.display = "block";
     } else {
       hideTagSuggestions();
     }
   }
 
-  // Hide tag suggestions
   function hideTagSuggestions() {
-    tagsSuggestions.classList.remove("active");
+    tagsSuggestions.innerHTML = "";
+    tagsSuggestions.style.display = "none";
   }
 
-  // Add a new tag
   function addTag(tag) {
-    if (currentTags.length >= 5) {
-      alert("Maximum 5 tags allowed");
-      return;
-    }
-
-    if (!currentTags.includes(tag)) {
+    if (tag && !currentTags.includes(tag) && currentTags.length < 5) {
       currentTags.push(tag);
       renderTags();
     }
   }
 
-  // Remove a tag
   function removeTag(tag) {
     currentTags = currentTags.filter((t) => t !== tag);
     renderTags();
   }
 
-  // Render tags display
   function renderTags() {
     tagsDisplay.innerHTML = "";
-
     currentTags.forEach((tag) => {
-      const tagElement = document.createElement("div");
-      tagElement.className = "tag";
-      tagElement.innerHTML = `
-        ${tag}
-        <span class="tag-remove">&times;</span>
-      `;
-
+      const tagElement = document.createElement("span");
+      tagElement.classList.add("tag");
+      tagElement.innerHTML = `${tag} <i class="fas fa-times"></i>`;
       tagElement
-        .querySelector(".tag-remove")
+        .querySelector("i")
         .addEventListener("click", () => removeTag(tag));
       tagsDisplay.appendChild(tagElement);
     });
   }
 
   // Form submission
-  form.addEventListener("submit", function (e) {
+  form.addEventListener("submit", async function (e) {
     e.preventDefault();
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating...';
 
     // Validate form
     if (nameInput.value.trim().length < 3) {
       alert("Community name must be at least 3 characters");
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
       return;
     }
 
     if (descriptionInput.value.trim().length < 50) {
       alert("Description must be at least 50 characters");
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
       return;
     }
 
     if (currentTags.length === 0) {
       alert("Please add at least one tag");
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
       return;
     }
 
-    // Here you would typically send the data to your backend
-    const formData = {
-      name: nameInput.value.trim(),
-      description: descriptionInput.value.trim(),
-      type: document.querySelector('input[name="community-type"]:checked')
-        .value,
-      tags: currentTags,
-      image: imageInput.files.length > 0 ? imageInput.files[0] : null,
-    };
+    let selectedType = "";
+    for (const input of typeInputs) {
+      if (input.checked) {
+        selectedType = input.value;
+        break;
+      }
+    }
 
-    console.log("Form data:", formData);
+    if (!selectedType || !["public", "private"].includes(selectedType)) {
+      alert("Please select a valid community type (public or private)");
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
+      return;
+    }
 
-    // Simulate successful submission
-    alert("Community created successfully!");
-    form.reset();
-    currentTags = [];
-    renderTags();
-    imagePreview.innerHTML = `
+    try {
+      const formData = new FormData();
+      formData.append("name", nameInput.value.trim());
+      formData.append("description", descriptionInput.value.trim());
+      formData.append("tags", JSON.stringify(currentTags));
+      formData.append("type", selectedType); // Updated to use selectedType
+      if (imageInput.files[0]) {
+        formData.append("image", imageInput.files[0]); // Matches uploadMiddleware field
+      }
+
+      console.log("FormData:", {
+        name: nameInput.value.trim(),
+        description: descriptionInput.value.trim(),
+        tags: currentTags,
+        type: selectedType,
+        image: imageInput.files[0] ? imageInput.files[0].name : "No image",
+      });
+
+      const response = await fetch("http://localhost:5000/api/communities", {
+        method: "POST",
+        credentials: "include",
+        body: formData,
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(
+          errorData.message ||
+            errorData.error ||
+            `Server responded with status ${response.status}`
+        );
+      }
+      const data = await response.json();
+      console.log("Response:", data);
+
+      form.reset();
+      currentTags = [];
+      renderTags();
+      imagePreview.innerHTML = `
       <i class="fas fa-image"></i>
       <p>Upload an image (Recommended: 500x500px)</p>
     `;
-    alert("Community created successfully!");
-    window.location.href = "Dashboard.html";
+
+      alert("Community created successfully!");
+      window.location.href = "Dashboard.html";
+    } catch (error) {
+      console.error("Full error:", error);
+      alert(`Error: ${error.message}`);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
+    }
   });
 
   // Cancel button
-  cancelBtn.addEventListener("click", function () {
+  cancelBtn.addEventListener("click", function (e) {
+    e.preventDefault();
     if (
       confirm(
         "Are you sure you want to cancel? Your changes will not be saved."

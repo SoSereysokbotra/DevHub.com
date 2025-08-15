@@ -16,6 +16,45 @@
     <link rel="stylesheet" href="../css/components/content.css" />
     <link rel="stylesheet" href="../css/components/page.css" />
     <link rel="stylesheet" href="../css/CreateCommunity.css" />
+    <style>
+      .welcome-section {
+        background: linear-gradient(135deg, #6e8efb, #a777e3);
+        color: white;
+        padding: 2rem;
+        border-radius: 8px;
+        margin-bottom: 2rem;
+        text-align: center;
+      }
+
+      .welcome-content h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .welcome-content p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+      }
+
+      .create-community-btn {
+        background-color: white;
+        color: #6e8efb;
+        border: none;
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: all 0.3s ease;
+      }
+
+      .create-community-btn:hover {
+        background-color: #f0f0f0;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+    </style>
   </head>
   <body>
     <div class="sidebar closed" id="sidebar">
@@ -39,7 +78,6 @@
           <div class="section-header">Navigation</div>
           <a href="#" class="active" data-section="dashboard">
             <i class="fas fa-home"></i>
-            <!-- Changed to a more appropriate icon -->
             <span>Dashboard</span>
           </a>
         </div>
@@ -58,7 +96,6 @@
           <div class="section-header">Notifications</div>
           <a href="#" data-section="notifications">
             <i class="fas fa-bell"></i>
-            <!-- Changed to a more standard notification icon -->
             <span>Notifications</span>
           </a>
         </div>
@@ -68,27 +105,22 @@
           <div class="section-header">My Groups</div>
           <a href="#" data-section="react-group">
             <i class="fab fa-react"></i>
-            <!-- Using brand icon for React -->
             <span>React Developers</span>
           </a>
           <a href="#" data-section="python-group">
             <i class="fab fa-python"></i>
-            <!-- Using brand icon for Python -->
             <span>Python Masters</span>
           </a>
           <a href="#" data-section="devops-group">
             <i class="fas fa-server"></i>
-            <!-- More appropriate DevOps icon -->
             <span>DevOps Hub</span>
           </a>
           <a href="#" data-section="design-group">
             <i class="fas fa-palette"></i>
-            <!-- Design-related icon -->
             <span>UI/UX Design</span>
           </a>
           <a href="#" data-section="backend-group">
             <i class="fas fa-code"></i>
-            <!-- Backend-related icon -->
             <span>Backend API</span>
           </a>
         </div>
@@ -132,8 +164,95 @@
         </div>
       </div>
       <div class="page-content">
-        <!-- Header Section -->
-        <section class="create-community-section">
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+          <div class="welcome-content">
+            <h1>Welcome to DevCommunity</h1>
+            <p>Connect with developers, share knowledge, and grow together</p>
+            <button id="create-community-btn" class="create-community-btn">
+              Create New Community
+            </button>
+          </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+          <div class="stat-card">
+            <p class="stat-number">847</p>
+            <p class="stat-label">Active Communities</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-number">12.4k</p>
+            <p class="stat-label">Total Members</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-number">1.2k</p>
+            <p class="stat-label">Messages Today</p>
+          </div>
+        </section>
+
+        <!-- Communities Section -->
+        <section class="communities-section">
+          <div class="section-header">
+            <h2>Your Communities</h2>
+            <button class="join-more">+ Join More</button>
+          </div>
+
+          <div class="community-cards">
+            <div class="community-card">
+              <div class="card-header">
+                <h3>React Developers</h3>
+                <span class="badge">5 new</span>
+              </div>
+              <p>A community for React enthusiasts to share knowledge...</p>
+              <div class="tags">
+                <span>#react</span><span>#javascript</span
+                ><span>#frontend</span>
+              </div>
+              <div class="stats">
+                <span>1247 posts</span><span>3891 members</span>
+              </div>
+              <a href="#">Join →</a>
+            </div>
+
+            <div class="community-card">
+              <div class="card-header">
+                <h3>Python Masters</h3>
+                <span class="badge">2 new</span>
+              </div>
+              <p>
+                Advanced Python programming discussions, from data science...
+              </p>
+              <div class="tags">
+                <span>#python</span><span>#backend</span
+                ><span>#data-science</span>
+              </div>
+              <div class="stats">
+                <span>892 posts</span><span>2156 members</span>
+              </div>
+              <a href="#">Join →</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Activity Section -->
+        <section class="recent-activity">
+          <h2>Recent Activity</h2>
+          <div class="activity-card">
+            <div class="activity-info">
+              <strong>React Developers</strong>
+              <p>5 new messages</p>
+            </div>
+            <span class="activity-time">2 minutes ago</span>
+          </div>
+        </section>
+
+        <!-- Create Community Section (hidden by default) -->
+        <section
+          class="create-community-section"
+          id="create-community-section"
+          style="display: none"
+        >
           <div class="create-community-header">
             <h1>Create New Community</h1>
             <p>
@@ -215,102 +334,23 @@
             </div>
 
             <div class="form-actions">
-              <button type="button" class="cancel-btn">Cancel</button>
+              <button
+                type="button"
+                class="cancel-btn"
+                id="cancel-community-btn"
+              >
+                Cancel
+              </button>
               <button type="submit" class="create-btn">Create Community</button>
             </div>
           </form>
-        </section>
-
-        <!-- Stats Section -->
-        <section class="stats-section">
-          <div class="stat-card">
-            <p class="stat-number">847</p>
-            <p class="stat-label">Active Communities</p>
-          </div>
-          <div class="stat-card">
-            <p class="stat-number">12.4k</p>
-            <p class="stat-label">Total Members</p>
-          </div>
-          <div class="stat-card">
-            <p class="stat-number">1.2k</p>
-            <p class="stat-label">Messages Today</p>
-          </div>
-        </section>
-
-        <!-- Communities Section -->
-        <section class="communities-section">
-          <div class="section-header">
-            <h2>Your Communities</h2>
-            <button class="join-more">+ Join More</button>
-          </div>
-
-          <div class="community-cards">
-            <div class="community-card">
-              <div class="card-header">
-                <h3>React Developers</h3>
-                <span class="badge">5 new</span>
-              </div>
-              <p>A community for React enthusiasts to share knowledge...</p>
-              <div class="tags">
-                <span>#react</span><span>#javascript</span
-                ><span>#frontend</span>
-              </div>
-              <div class="stats">
-                <span>1247 posts</span><span>3891 members</span>
-              </div>
-              <a href="#">Join →</a>
-            </div>
-
-            <div class="community-card">
-              <div class="card-header">
-                <h3>Python Masters</h3>
-                <span class="badge">2 new</span>
-              </div>
-              <p>
-                Advanced Python programming discussions, from data science...
-              </p>
-              <div class="tags">
-                <span>#python</span><span>#backend</span
-                ><span>#data-science</span>
-              </div>
-              <div class="stats">
-                <span>892 posts</span><span>2156 members</span>
-              </div>
-              <a href="#">Join →</a>
-            </div>
-
-            <div class="community-card">
-              <div class="card-header">
-                <h3>AI/ML Research</h3>
-              </div>
-              <p>Private group for sharing cutting-edge research in AI.</p>
-              <div class="tags">
-                <span>#ai</span><span>#machine-learning</span
-                ><span>#research</span>
-              </div>
-              <div class="stats">
-                <span>156 posts</span><span>478 members</span>
-              </div>
-              <a href="#">Join →</a>
-            </div>
-          </div>
-        </section>
-
-        <!-- Recent Activity Section -->
-        <section class="recent-activity">
-          <h2>Recent Activity</h2>
-          <div class="activity-card">
-            <div class="activity-info">
-              <strong>React Developers</strong>
-              <p>5 new messages</p>
-            </div>
-            <span class="activity-time">2 minutes ago</span>
-          </div>
         </section>
       </div>
     </div>
 
     <script src="../js/CreateCommunity.js"></script>
     <script src="../js/Dashboard.js"></script>
+    <script>
+    </script>
   </body>
 </html>

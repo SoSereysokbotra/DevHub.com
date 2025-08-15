@@ -60,9 +60,10 @@ const login = async (req, res, next) => {
     // Set cookies with proper attributes
     res.cookie("accessToken", result.accessToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "development",
-      sameSite: "none",
+      secure: process.env.NODE_ENV === "production",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       maxAge: 15 * 60 * 1000, // 15 minutes
+      domain: process.env.COOKIE_DOMAIN || "localhost",
     });
 
     res.cookie("refreshToken", result.refreshToken, {
@@ -149,7 +150,7 @@ const logout = async (req, res, next) => {
 const getCurrentUser = async (req, res, next) => {
   try {
     const user = await User.findById(req.user.userId).select("-password");
-    
+
     const userWithFullName = {
       ...user.toObject(),
       fullName: `${user.firstName} ${user.lastName}`,
