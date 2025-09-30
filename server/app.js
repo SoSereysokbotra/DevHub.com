@@ -6,9 +6,17 @@ const cors = require("cors");
 const { errorHandler } = require("./middlewares/errorMiddleware");
 const authRoutes = require("./routes/authRoutes");
 const communityRoutes = require("./routes/communityRoutes");
+const bodyParser = require("body-parser");
 require("dotenv").config();
 
 const app = express();
+
+app.use(bodyParser.json({ limit: "10mb" }));
+app.use(bodyParser.urlencoded({ extended: true, limit: "10mb" }));
+
+// Or if you're using Express 4.16+, you can use built-in parsers:
+app.use(express.json({ limit: "10mb" }));
+app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 
 // Middleware
 app.use(

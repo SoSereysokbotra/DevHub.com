@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Community | DevCommunity</title>
+    <link rel="stylesheet" href="../../css/components/base.css" />
+    <link rel="stylesheet" href="../../css/community/CreateCommunity.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="create-community-container">
+      <div class="create-header">
+        <h1>Create New Community</h1>
+        <p>
+          Bring developers together around shared interests and technologies
+        </p>
+      </div>
+
+      <form id="community-form" class="community-form">
+        <div class="form-group">
+          <label for="community-name">Community Name</label>
+          <input
+            type="text"
+            id="community-name"
+            placeholder="e.g. React Developers, Python Masters"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="community-description">Description</label>
+          <textarea
+            id="community-description"
+            placeholder="What's this community about? (Minimum 50 characters)"
+            rows="4"
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Community Type</label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input
+                type="radio"
+                name="community-type"
+                value="public"
+                checked
+              />
+              <span class="radio-custom"></span>
+              <div class="radio-content">
+                <h4>Public</h4>
+                <p>Anyone can join and view content</p>
+              </div>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="community-type" value="private" />
+              <span class="radio-custom"></span>
+              <div class="radio-content">
+                <h4>Private</h4>
+                <p>Membership requires approval</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="community-tags">Tags (Max 5)</label>
+          <div class="tags-input-container">
+            <div class="tags-display" id="tags-display"></div>
+            <input
+              type="text"
+              id="community-tags"
+              placeholder="Add tags (e.g. react, python, ai)"
+            />
+            <div class="tags-suggestions" id="tags-suggestions"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="community-image">Community Image</label>
+          <div class="image-upload">
+            <div class="image-preview" id="image-preview">
+              <i class="fas fa-image"></i>
+              <p>Upload an image (Recommended: 500x500px)</p>
+            </div>
+            <input type="file" id="community-image" accept="image/*" />
+            <button type="button" class="upload-btn">Choose Image</button>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="cancel-btn" id="cancel-btn">
+            Cancel
+          </button>
+          <button type="submit" class="create-btn">Create Community</button>
+        </div>
+      </form>
+    </div>
+
+    <script src="/js/community/CreateCommunity.js"></script>
+  </body>
+</html>
