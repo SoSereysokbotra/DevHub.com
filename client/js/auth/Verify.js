@@ -50,8 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
         alert(data.message || "Verification failed");
         return;
       }
-
-      window.location.href = "Login.html?verified=true";
+      window.location.href = "/components/auth/login.html?verified=true";
     } catch (error) {
       console.error("Error:", error);
       alert(error.message || "An error occurred during verification");
@@ -59,5 +58,4 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Resend code functionality
-  
 });

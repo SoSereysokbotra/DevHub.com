@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Community Chat | DevCommunity</title>
+    <link rel="stylesheet" href="/css/components/base.css" />
+    <link rel="stylesheet" href="/css/components/Sidebar.css" />
+    <link rel="stylesheet" href="/css/community/CommunityChat.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+    />
+  </head>
+  <body>
+    <div class="community-chat-container">
+      <!-- Chat Header -->
+      <div class="chat-header">
+        <button class="back-button" id="back-button">
+          <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </button>
+        <div class="community-header-info">
+          <h2 id="community-name">Community Chat</h2>
+          <span class="member-count" id="member-count">0 members</span>
+        </div>
+        <div class="community-actions">
+          <button class="members-button" id="members-button">
+            <i class="fas fa-users"></i>
+            <span id="online-count">0</span> Online
+          </button>
+          <button class="community-settings" id="community-settings">
+            <i class="fas fa-cog"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Chat Messages Area -->
+      <div class="chat-messages" id="chat-messages">
+        <div class="loading-messages">
+          <i class="fas fa-spinner fa-spin"></i>
+          <p>Loading messages...</p>
+        </div>
+      </div>
+
+      <!-- Message Input Container -->
+      <div class="message-input-container">
+        <div class="input-tools">
+          <button class="tool-button" id="attach-file" title="Attach file">
+            <i class="fas fa-paperclip"></i>
+          </button>
+          <button class="tool-button" id="insert-code" title="Insert code">
+            <i class="fas fa-code"></i>
+          </button>
+          <button class="tool-button" id="add-emoji" title="Add emoji">
+            <i class="fas fa-smile"></i>
+          </button>
+          <input
+            type="file"
+            id="file-input"
+            accept="image/*,.pdf,.txt,.doc,.docx"
+            style="display: none"
+          />
+        </div>
+
+        <div class="message-input-wrapper">
+          <textarea
+            id="message-input"
+            placeholder="Type your message here... (Press Enter to send, Shift+Enter for new line)"
+            rows="1"
+          ></textarea>
+
+          <!-- Preview Area for Files and Code -->
+          <div class="preview-area" id="preview-area"></div>
+        </div>
+
+        <button class="send-button" id="send-button" disabled>
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+
+      <!-- Code Insertion Modal -->
+      <div class="modal-overlay" id="code-modal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3>Insert Code</h3>
+            <button class="close-modal" id="close-code-modal">&times;</button>
+          </div>
+          <div class="modal-body">
+            <div class="form-group">
+              <label for="code-language">Language:</label>
+              <select id="code-language">
+                <option value="">Plain Text</option>
+                <option value="javascript">JavaScript</option>
+                <option value="python">Python</option>
+                <option value="java">Java</option>
+                <option value="cpp">C++</option>
+                <option value="html">HTML</option>
+                <option value="css">CSS</option>
+                <option value="php">PHP</option>
+                <option value="sql">SQL</option>
+                <option value="bash">Bash</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="code-content">Code:</label>
+              <textarea
+                id="code-content"
+                placeholder="Paste your code here..."
+                rows="10"
+              ></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn-secondary" id="cancel-code">Cancel</button>
+            <button class="btn-primary" id="insert-code-btn">
+              Insert Code
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Members List Modal -->
+      <div class="modal-overlay" id="members-modal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3>Community Members</h3>
+            <button class="close-modal" id="close-members-modal">
+              &times;
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="members-list" id="members-list">
+              <!-- Members will be loaded here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="/js/community/CommunityChat.js"></script>
+  </body>
+</html>

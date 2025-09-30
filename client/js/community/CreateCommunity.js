@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
-  // Form elements
+  // DOM Elements
   const form = document.getElementById("community-form");
   const nameInput = document.getElementById("community-name");
   const descriptionInput = document.getElementById("community-description");
@@ -9,8 +9,8 @@ document.addEventListener("DOMContentLoaded", function () {
   const imageInput = document.getElementById("community-image");
   const imagePreview = document.getElementById("image-preview");
   const uploadBtn = document.querySelector(".upload-btn");
-  const cancelBtn = document.querySelector(".cancel-btn");
-  const typeInputs = document.querySelectorAll('input[name="community-type"]'); // Updated for radios
+  const cancelBtn = document.getElementById("cancel-btn");
+  const createBtn = document.querySelector(".create-btn");
 
   // Popular tags suggestions
   const popularTags = [
@@ -65,10 +65,7 @@ document.addEventListener("DOMContentLoaded", function () {
           e.preventDefault();
           e.stopPropagation();
           imageInput.value = "";
-          imagePreview.innerHTML = `
-            <i class="fas fa-image"></i>
-            <p>Upload an image (Recommended: 500x500px)</p>
-          `;
+          resetImagePreview();
         });
         imagePreview.appendChild(removeBtn);
       };
@@ -76,6 +73,13 @@ document.addEventListener("DOMContentLoaded", function () {
       reader.readAsDataURL(file);
     }
   });
+
+  function resetImagePreview() {
+    imagePreview.innerHTML = `
+      <i class="fas fa-image"></i>
+      <p>Upload an image (Recommended: 500x500px)</p>
+    `;
+  }
 
   // Handle tags input
   tagsInput.addEventListener("input", function () {
@@ -160,65 +164,45 @@ document.addEventListener("DOMContentLoaded", function () {
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
 
-    const submitBtn = form.querySelector('button[type="submit"]');
-    const originalBtnText = submitBtn.textContent;
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating...';
+    // Disable button during submission
+    createBtn.disabled = true;
+    createBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating...';
 
     // Validate form
     if (nameInput.value.trim().length < 3) {
       alert("Community name must be at least 3 characters");
-      submitBtn.disabled = false;
-      submitBtn.textContent = originalBtnText;
+      createBtn.disabled = false;
+      createBtn.textContent = "Create Community";
       return;
     }
 
     if (descriptionInput.value.trim().length < 50) {
       alert("Description must be at least 50 characters");
-      submitBtn.disabled = false;
-      submitBtn.textContent = originalBtnText;
+      createBtn.disabled = false;
+      createBtn.textContent = "Create Community";
       return;
     }
 
     if (currentTags.length === 0) {
       alert("Please add at least one tag");
-      submitBtn.disabled = false;
-      submitBtn.textContent = originalBtnText;
+      createBtn.disabled = false;
+      createBtn.textContent = "Create Community";
       return;
     }
 
-    let selectedType = "";
-    for (const input of typeInputs) {
-      if (input.checked) {
-        selectedType = input.value;
-        break;
-      }
-    }
-
-    if (!selectedType || !["public", "private"].includes(selectedType)) {
-      alert("Please select a valid community type (public or private)");
-      submitBtn.disabled = false;
-      submitBtn.textContent = originalBtnText;
-      return;
-    }
+    const selectedType = document.querySelector(
+      'input[name="community-type"]:checked'
+    ).value;
 
     try {
       const formData = new FormData();
       formData.append("name", nameInput.value.trim());
       formData.append("description", descriptionInput.value.trim());
       formData.append("tags", JSON.stringify(currentTags));
-      formData.append("type", selectedType); // Updated to use selectedType
+      formData.append("type", selectedType);
       if (imageInput.files[0]) {
-        formData.append("image", imageInput.files[0]); // Matches uploadMiddleware field
+        formData.append("image", imageInput.files[0]);
       }
-
-      console.log("FormData:", {
-        name: nameInput.value.trim(),
-        description: descriptionInput.value.trim(),
-        tags: currentTags,
-        type: selectedType,
-        image: imageInput.files[0] ? imageInput.files[0].name : "No image",
-      });
 
       const response = await fetch("http://localhost:5000/api/communities", {
         method: "POST",
@@ -229,30 +213,20 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
         throw new Error(
-          errorData.message ||
-            errorData.error ||
-            `Server responded with status ${response.status}`
+          errorData.message || `Server responded with status ${response.status}`
         );
       }
+
       const data = await response.json();
-      console.log("Response:", data);
+      console.log("Community created:", data);
 
-      form.reset();
-      currentTags = [];
-      renderTags();
-      imagePreview.innerHTML = `
-      <i class="fas fa-image"></i>
-      <p>Upload an image (Recommended: 500x500px)</p>
-    `;
-
-      alert("Community created successfully!");
-      window.location.href = "Dashboard.html";
+      // Redirect to dashboard with success message
+      window.location.href = "/dashboard";
     } catch (error) {
-      console.error("Full error:", error);
+      console.error("Error creating community:", error);
       alert(`Error: ${error.message}`);
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = originalBtnText;
+      createBtn.disabled = false;
+      createBtn.textContent = "Create Community";
     }
   });
 
@@ -264,7 +238,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "Are you sure you want to cancel? Your changes will not be saved."
       )
     ) {
-      window.location.href = "Dashboard.html";
+      window.location.href = "../../html/Dashboard.html";
     }
   });
 });
