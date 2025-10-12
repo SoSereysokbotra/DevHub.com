@@ -1,5 +1,5 @@
 const jwt = require("jsonwebtoken");
-const { generateAccessToken, generateRefreshToken } = require("../config/jwt");
+const { generateAccessToken, generateRefreshToken } = require("../../config/jwt");
 
 const verifyAccessToken = (token) => {
   return jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
