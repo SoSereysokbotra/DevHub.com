@@ -1,6 +1,8 @@
-const Community = require("../models/Community");
-const { uploadToCloudinary } = require("../services/cloudinaryService");
-const mongoose = require("mongoose"); // Add this if not already present
+const Community = require("../../models/Community");
+const {
+  uploadToCloudinary,
+} = require("../../services/storage/cloudinaryService");
+const mongoose = require("mongoose");
 
 // server/controllers/communityController.js
 const createCommunity = async (req, res) => {

@@ -6,12 +6,12 @@
 }
 
 body {
-  background-color: #f5f7fa;
+  background-color: #f8f9fa;
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  color: #333;
+  color: #374151;
 }
 
 .container {
@@ -29,14 +29,14 @@ body {
   font-size: 24px;
   font-weight: bold;
   margin-bottom: 30px;
-  color: #6e8efb;
+  color: #6b7280;
   text-align: center;
 }
 
 h2 {
   margin-bottom: 30px;
   font-size: 24px;
-  color: #444;
+  color: #374151;
   text-align: center;
 }
 
@@ -48,27 +48,29 @@ label {
   display: block;
   margin-bottom: 8px;
   font-weight: 500;
-  color: #555;
+  color: #6b7280;
 }
 
 input {
   width: 100%;
   padding: 12px 15px;
-  border: 1px solid #ddd;
+  border: 1px solid #d1d5db;
   border-radius: 8px;
   font-size: 16px;
   transition: border-color 0.3s;
+  background-color: #f9fafb;
 }
 
 input:focus {
-  border-color: #6e8efb;
+  border-color: #6b7280;
   outline: none;
+  background-color: #fff;
 }
 
 button {
   width: 100%;
   padding: 12px;
-  background: linear-gradient(135deg, #6e8efb, #a777e3);
+  background: linear-gradient(135deg, #6b7280, #9ca3af);
   border: none;
   border-radius: 8px;
   color: white;
@@ -76,10 +78,12 @@ button {
   font-weight: 500;
   cursor: pointer;
   margin-top: 10px;
+  transition: all 0.3s ease;
 }
 
 button:hover {
-  opacity: 0.9;
+  background: linear-gradient(135deg, #4b5563, #6b7280);
+  transform: translateY(-1px);
 }
 
 .toggle-form {
@@ -89,13 +93,14 @@ button:hover {
 }
 
 .toggle-form a {
-  color: #6e8efb;
+  color: #6b7280;
   text-decoration: none;
   font-weight: 500;
 }
 
 .toggle-form a:hover {
   text-decoration: underline;
+  color: #4b5563;
 }
 
 .forgot-password {
@@ -105,11 +110,12 @@ button:hover {
 }
 
 .forgot-password a {
-  color: #6e8efb;
+  color: #6b7280;
   text-decoration: none;
   font-weight: 500;
 }
 
 .forgot-password a:hover {
   text-decoration: underline;
+  color: #4b5563;
 }

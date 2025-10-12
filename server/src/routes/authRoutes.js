@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
-const authController = require("../controllers/authController");
-const { authenticateToken } = require("../middlewares/authMiddleware");
+const authController = require("../controllers/auth/authController");
+const { authenticateToken } = require("../middlewares/auth/authMiddleware");
 const {
   emailRateLimiter,
   loginRateLimiter,
@@ -11,10 +11,10 @@ const {
   validateLogin,
   validateEmailVerification,
   validatePasswordReset,
+  validateForgotPassword, // Import the new validation
   validateRequest,
-} = require("../middlewares/validationMiddleware");
+} = require("../middlewares/validation/validationMiddleware");
 
-// Public routes
 router.post(
   "/register",
   validateRegistration,
@@ -41,13 +41,14 @@ router.post(
 router.post(
   "/forgot-password",
   emailRateLimiter,
+  validateForgotPassword, // Use the new validation
   validateRequest,
   authController.forgotPassword
 );
 
 router.post(
   "/reset-password",
-  validatePasswordReset,
+  validatePasswordReset, // This validates email, code, newPassword, confirmPassword
   validateRequest,
   authController.resetPassword
 );

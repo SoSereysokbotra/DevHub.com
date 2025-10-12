@@ -1,5 +1,5 @@
-const Message = require("../models/Message");
-const Community = require("../models/Community");
+const Message = require("../../models/Message");
+const Community = require("../../models/Community");
 
 // Send a message
 const sendMessage = async (req, res) => {

@@ -1,7 +1,7 @@
 const jwt = require("jsonwebtoken");
-const Token = require("../models/Token");
-const User = require("../models/User");
-const { AppError } = require("../middlewares/errorMiddleware");
+const Token = require("../../models/Token");
+const User = require("../../models/User");
+const { AppError } = require("../../middlewares/errorMiddleware");
 
 // In tokenService.js, update generateTokens to include httpOnly cookie options
 const generateTokens = async (userId, role, res) => {

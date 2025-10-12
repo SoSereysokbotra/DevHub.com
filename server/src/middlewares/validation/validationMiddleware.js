@@ -28,13 +28,17 @@ const validateEmailVerification = [
 ];
 
 const validatePasswordReset = [
-  body("email").isEmail().withMessage("Please enter a valid email"),
+  body("email")
+    .isEmail()
+    .normalizeEmail()
+    .withMessage("Valid email is required"),
   body("code")
     .isLength({ min: 6, max: 6 })
-    .withMessage("Verification code must be 6 digits"),
+    .isNumeric()
+    .withMessage("Valid 6-digit verification code is required"),
   body("newPassword")
-    .isLength({ min: 8 })
-    .withMessage("Password must be at least 8 characters long"),
+    .isLength({ min: 6 })
+    .withMessage("Password must be at least 6 characters long"),
   body("confirmPassword").custom((value, { req }) => {
     if (value !== req.body.newPassword) {
       throw new Error("Passwords do not match");
@@ -42,6 +46,14 @@ const validatePasswordReset = [
     return true;
   }),
 ];
+
+const validateForgotPassword = [
+  body("email")
+    .isEmail()
+    .normalizeEmail()
+    .withMessage("Valid email is required"),
+];
+
 
 const validateRequest = (req, res, next) => {
   const errors = validationResult(req);
@@ -56,5 +68,6 @@ module.exports = {
   validateLogin,
   validateEmailVerification,
   validatePasswordReset,
+  validateForgotPassword,
   validateRequest,
 };

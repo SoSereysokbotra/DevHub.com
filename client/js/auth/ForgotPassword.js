@@ -23,6 +23,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!response.ok) {
         if (data.error === "UserNotFound") {
           alert("No verified user found with this email address");
+        } else if (data.message) {
+          alert(data.message); // Show the specific error message from server
         } else {
           alert("Failed to send password reset code");
         }

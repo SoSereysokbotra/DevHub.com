@@ -1,10 +1,22 @@
 const express = require("express");
 const router = express.Router();
-const communityController = require("../controllers/communityController");
-const messageController = require("../controllers/messageController");
-const authMiddleware = require("../middlewares/authMiddleware");
+const communityController = require("../controllers/community/communityController");
+const messageController = require("../controllers/chat/messageController");
+const authMiddleware = require("../middlewares/auth/authMiddleware");
 const uploadMiddleware = require("../middlewares/uploadMiddleware");
-// Create community
+
+// Apply auth middleware FIRST
+router.use(authMiddleware.authenticateToken);
+
+// THEN add debug middleware - now it will have access to req.user
+router.use((req, res, next) => {
+  console.log("=== ROUTE DEBUG ===");
+  console.log("Path:", req.path);
+  console.log("Method:", req.method);
+  console.log("User:", req.user); // This will now show the user object
+  next();
+});
+
 router.post(
   "/",
   authMiddleware.authenticateToken,

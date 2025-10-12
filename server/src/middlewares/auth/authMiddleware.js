@@ -1,5 +1,4 @@
-// server/middlewares/authMiddleware.js
-const { verifyAccessToken } = require("../utils/tokenUtils");
+const { verifyAccessToken } = require("../../utils/helpers/tokenUtils");
 
 const authenticateToken = (req, res, next) => {
   const token =

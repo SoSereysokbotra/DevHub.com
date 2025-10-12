@@ -22,6 +22,17 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    // Additional client-side validation
+    if (newPassword.length < 6) {
+      alert("Password must be at least 6 characters long");
+      return;
+    }
+
+    if (code.length !== 6 || !/^\d+$/.test(code)) {
+      alert("Please enter a valid 6-digit verification code");
+      return;
+    }
+
     try {
       const response = await fetch(
         "http://localhost:5000/api/auth/reset-password",
@@ -48,6 +59,8 @@ document.addEventListener("DOMContentLoaded", () => {
           alert("New password and confirmation password do not match");
         } else if (data.error === "UserNotFound") {
           alert("No user found with this email address");
+        } else if (data.message) {
+          alert(data.message); // Show specific error message
         } else {
           alert("Password reset failed");
         }

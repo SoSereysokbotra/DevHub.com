@@ -1,5 +1,5 @@
-const authService = require("../services/authService");
-const User = require("../models/User");
+const authService = require("../../services/auth/authService");
+const User = require("../../models/User");
 const register = async (req, res, next) => {
   try {
     const result = await authService.registerUser(req.body);
@@ -82,49 +82,79 @@ const login = async (req, res, next) => {
   }
 };
 
-const forgotPassword = async (req, res, next) => {
+const forgotPassword = async (req, res) => {
   try {
     const { email } = req.body;
+
+    console.log("🔧 CONTROLLER: Forgot password request for:", email);
+
     const result = await authService.requestPasswordReset(email);
-    res.status(200).json(result);
+
+    res.json(result);
   } catch (error) {
-    next(error);
+    console.error("❌ CONTROLLER: Forgot password error:", error.message);
+
+    if (error.message === "No verified user found with this email address") {
+      return res.status(404).json({
+        success: false,
+        error: "UserNotFound",
+        message: error.message,
+      });
+    }
+
+    res.status(500).json({
+      success: false,
+      error: "ServerError",
+      message: error.message || "Failed to process password reset request",
+    });
   }
 };
 
-const resetPassword = async (req, res, next) => {
+const resetPassword = async (req, res) => {
   try {
     const { email, code, newPassword, confirmPassword } = req.body;
+
+    console.log(
+      "🔧 CONTROLLER: Reset password request for:",
+      email,
+      "code:",
+      code
+    );
+
     const result = await authService.resetPassword(
       email,
       code,
       newPassword,
       confirmPassword
     );
-    res.status(200).json(result);
+
+    res.json(result);
   } catch (error) {
+    console.error("❌ CONTROLLER: Reset password error:", error.message);
+
     if (error.message === "Invalid or expired verification code") {
       return res.status(400).json({
+        success: false,
         error: "InvalidCode",
-        message: "The verification code is invalid or has expired",
+        message: error.message,
       });
     }
+
     if (error.message === "Passwords do not match") {
       return res.status(400).json({
+        success: false,
         error: "PasswordMismatch",
-        message: "New password and confirmation password do not match",
+        message: error.message,
       });
     }
-    if (error.message === "User not found") {
-      return res.status(404).json({
-        error: "UserNotFound",
-        message: "No user found with this email address",
-      });
-    }
-    next(error);
+
+    res.status(500).json({
+      success: false,
+      error: "ServerError",
+      message: error.message || "Failed to reset password",
+    });
   }
 };
-
 const refreshToken = async (req, res, next) => {
   try {
     const { refreshToken } = req.body;
